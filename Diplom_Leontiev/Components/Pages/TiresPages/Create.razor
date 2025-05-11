@@ -1,0 +1,69 @@
+﻿@page "/tires/create"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Tires</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Tires" OnValidSubmit="AddTires" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="namemodel" class="form-label">NameModel:</label> 
+                <InputText id="namemodel" @bind-Value="Tires.NameModel" class="form-control" /> 
+                <ValidationMessage For="() => Tires.NameModel" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="profilewidth" class="form-label">ProfileWidth:</label> 
+                <InputNumber id="profilewidth" @bind-Value="Tires.ProfileWidth" class="form-control" /> 
+                <ValidationMessage For="() => Tires.ProfileWidth" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="profileheight" class="form-label">ProfileHeight:</label> 
+                <InputNumber id="profileheight" @bind-Value="Tires.ProfileHeight" class="form-control" /> 
+                <ValidationMessage For="() => Tires.ProfileHeight" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="loadindex" class="form-label">LoadIndex:</label> 
+                <InputNumber id="loadindex" @bind-Value="Tires.LoadIndex" class="form-control" /> 
+                <ValidationMessage For="() => Tires.LoadIndex" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="speedindex" class="form-label">SpeedIndex:</label> 
+                <InputNumber id="speedindex" @bind-Value="Tires.SpeedIndex" class="form-control" /> 
+                <ValidationMessage For="() => Tires.SpeedIndex" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="seasonality" class="form-label">Seasonality:</label> 
+                <InputText id="seasonality" @bind-Value="Tires.Seasonality" class="form-control" /> 
+                <ValidationMessage For="() => Tires.Seasonality" class="text-danger" /> 
+            </div>        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/tires">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Tires Tires { get; set; } = new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddTires()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Tires.Add(Tires);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/tires");
+    }
+}

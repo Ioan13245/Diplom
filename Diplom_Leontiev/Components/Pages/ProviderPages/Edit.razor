@@ -1,0 +1,99 @@
+﻿@page "/providers/edit"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>Provider</h2>
+<hr />
+@if (Provider is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Provider" OnValidSubmit="UpdateProvider" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="Provider.ID" value="@Provider.ID" />
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name:</label>
+                    <InputText id="name" @bind-Value="Provider.Name" class="form-control" />
+                    <ValidationMessage For="() => Provider.Name" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="rating" class="form-label">Rating:</label>
+                    <InputNumber id="rating" @bind-Value="Provider.Rating" class="form-control" />
+                    <ValidationMessage For="() => Provider.Rating" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="phonenumber" class="form-label">PhoneNumber:</label>
+                    <InputText id="phonenumber" @bind-Value="Provider.PhoneNumber" class="form-control" />
+                    <ValidationMessage For="() => Provider.PhoneNumber" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/providers">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int ID { get; set; }
+
+    [SupplyParameterFromForm]
+    private Provider? Provider { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Provider ??= await context.Providers.FirstOrDefaultAsync(m => m.ID == ID);
+
+        if (Provider is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateProvider()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(Provider!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!ProviderExists(Provider!.ID))
+            {
+                NavigationManager.NavigateTo("notfound");
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/providers");
+    }
+
+    private bool ProviderExists(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Providers.Any(e => e.ID == id);
+    }
+}

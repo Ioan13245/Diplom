@@ -1,0 +1,40 @@
+﻿@page "/clients"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Diplom_Leontiev.Data.Models
+@using Diplom_Leontiev.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="clients/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Clients">
+    <PropertyColumn Property="client => client.Name" />
+    <PropertyColumn Property="client => client.Age" />
+    <PropertyColumn Property="client => client.Gender" />
+    <PropertyColumn Property="client => client.PhoneNumber" />
+    <PropertyColumn Property="client => client.DateOfBirth" />
+
+    <TemplateColumn Context="client">
+        <a href="@($"clients/edit?id={client.ID}")">Edit</a> |
+        <a href="@($"clients/details?id={client.ID}")">Details</a> |
+        <a href="@($"clients/delete?id={client.ID}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private ApplicationDbContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

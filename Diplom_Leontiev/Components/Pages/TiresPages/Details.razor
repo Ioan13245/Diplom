@@ -1,0 +1,56 @@
+﻿@page "/tires/details"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>Tires</h2>
+    <hr />
+    @if (tires is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">NameModel</dt>
+            <dd class="col-sm-10">@tires.NameModel</dd>
+            <dt class="col-sm-2">ProfileWidth</dt>
+            <dd class="col-sm-10">@tires.ProfileWidth</dd>
+            <dt class="col-sm-2">ProfileHeight</dt>
+            <dd class="col-sm-10">@tires.ProfileHeight</dd>
+            <dt class="col-sm-2">LoadIndex</dt>
+            <dd class="col-sm-10">@tires.LoadIndex</dd>
+            <dt class="col-sm-2">SpeedIndex</dt>
+            <dd class="col-sm-10">@tires.SpeedIndex</dd>
+            <dt class="col-sm-2">Seasonality</dt>
+            <dd class="col-sm-10">@tires.Seasonality</dd>
+        </dl>
+        <div>
+            <a href="@($"/tires/edit?id={tires.Id}")">Edit</a> |
+            <a href="@($"/tires")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private Tires? tires;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        tires = await context.Tires.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (tires is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+}

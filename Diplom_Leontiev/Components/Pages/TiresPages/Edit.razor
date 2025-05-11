@@ -1,0 +1,114 @@
+﻿@page "/tires/edit"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>Tires</h2>
+<hr />
+@if (Tires is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Tires" OnValidSubmit="UpdateTires" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="Tires.Id" value="@Tires.Id" />
+                <div class="mb-3">
+                    <label for="namemodel" class="form-label">NameModel:</label>
+                    <InputText id="namemodel" @bind-Value="Tires.NameModel" class="form-control" />
+                    <ValidationMessage For="() => Tires.NameModel" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="profilewidth" class="form-label">ProfileWidth:</label>
+                    <InputNumber id="profilewidth" @bind-Value="Tires.ProfileWidth" class="form-control" />
+                    <ValidationMessage For="() => Tires.ProfileWidth" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="profileheight" class="form-label">ProfileHeight:</label>
+                    <InputNumber id="profileheight" @bind-Value="Tires.ProfileHeight" class="form-control" />
+                    <ValidationMessage For="() => Tires.ProfileHeight" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="loadindex" class="form-label">LoadIndex:</label>
+                    <InputNumber id="loadindex" @bind-Value="Tires.LoadIndex" class="form-control" />
+                    <ValidationMessage For="() => Tires.LoadIndex" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="speedindex" class="form-label">SpeedIndex:</label>
+                    <InputNumber id="speedindex" @bind-Value="Tires.SpeedIndex" class="form-control" />
+                    <ValidationMessage For="() => Tires.SpeedIndex" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="seasonality" class="form-label">Seasonality:</label>
+                    <InputText id="seasonality" @bind-Value="Tires.Seasonality" class="form-control" />
+                    <ValidationMessage For="() => Tires.Seasonality" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/tires">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private Tires? Tires { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Tires ??= await context.Tires.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (Tires is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateTires()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(Tires!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!TiresExists(Tires!.Id))
+            {
+                NavigationManager.NavigateTo("notfound");
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/tires");
+    }
+
+    private bool TiresExists(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Tires.Any(e => e.Id == id);
+    }
+}
