@@ -1,0 +1,124 @@
+﻿@page "/workers/edit"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>Workers</h2>
+<hr />
+@if (Workers is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Workers" OnValidSubmit="UpdateWorkers" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="Workers.ID" value="@Workers.ID" />
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name:</label>
+                    <InputText id="name" @bind-Value="Workers.Name" class="form-control" />
+                    <ValidationMessage For="() => Workers.Name" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="gender" class="form-label">Gender:</label>
+                    <InputCheckbox id="gender" @bind-Value="Workers.Gender" class="form-check-input" />
+                    <ValidationMessage For="() => Workers.Gender" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="age" class="form-label">Age:</label>
+                    <InputNumber id="age" @bind-Value="Workers.Age" class="form-control" />
+                    <ValidationMessage For="() => Workers.Age" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="dateofbirth" class="form-label">DateOfBirth:</label>
+                    <InputDate id="dateofbirth" @bind-Value="Workers.DateOfBirth" class="form-control" />
+                    <ValidationMessage For="() => Workers.DateOfBirth" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="presenceofchildren" class="form-label">PresenceOfChildren:</label>
+                    <InputCheckbox id="presenceofchildren" @bind-Value="Workers.PresenceOfChildren" class="form-check-input" />
+                    <ValidationMessage For="() => Workers.PresenceOfChildren" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="levelkvalification" class="form-label">LevelKvalification:</label>
+                    <InputNumber id="levelkvalification" @bind-Value="Workers.LevelKvalification" class="form-control" />
+                    <ValidationMessage For="() => Workers.LevelKvalification" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="phonenumber" class="form-label">PhoneNumber:</label>
+                    <InputText id="phonenumber" @bind-Value="Workers.PhoneNumber" class="form-control" />
+                    <ValidationMessage For="() => Workers.PhoneNumber" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="roleid" class="form-label">RoleID:</label>
+                    <InputNumber id="roleid" @bind-Value="Workers.KvalificationID" class="form-control" />
+                    <ValidationMessage For="() => Workers.KvalificationID" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/workers">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int ID { get; set; }
+
+    [SupplyParameterFromForm]
+    private Workers? Workers { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Workers ??= await context.Workers.FirstOrDefaultAsync(m => m.ID == ID);
+
+        if (Workers is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateWorkers()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(Workers!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!WorkersExists(Workers!.ID))
+            {
+                NavigationManager.NavigateTo("notfound");
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/workers");
+    }
+
+    private bool WorkersExists(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Workers.Any(e => e.ID == id);
+    }
+}

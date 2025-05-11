@@ -1,0 +1,39 @@
+﻿@page "/articles/{id:int}"
+@using Diplom_Leontiev.Data.Models
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>@Article?.Title</PageTitle>
+
+@if (Article == null)
+{
+    <p>Загрузка...</p>
+}
+else
+{
+    <h1>@Article.Title</h1>
+    <h3>Дата публикации @Article.DateTime.ToString("dd MMMM yyyy HH:mm")</h3>
+    <hr />
+    <p>@Article.Content</p>
+    <div>
+        <a href="/articles" class="btn btn-secondary">Назад</a>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+    private Article? Article { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Article = await context.Articles.FirstOrDefaultAsync(a => a.Id == Id);
+
+        if (Article == null)
+        {
+            NavigationManager.NavigateTo("/articles");
+        }
+    }
+}

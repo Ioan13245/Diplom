@@ -1,0 +1,43 @@
+﻿@page "/workers"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Diplom_Leontiev.Data.Models
+@using Diplom_Leontiev.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="workers/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Workers">
+    <PropertyColumn Property="workers => workers.Name" />
+    <PropertyColumn Property="workers => workers.Gender" />
+    <PropertyColumn Property="workers => workers.Age" />
+    <PropertyColumn Property="workers => workers.DateOfBirth" />
+    <PropertyColumn Property="workers => workers.PresenceOfChildren" />
+    <PropertyColumn Property="workers => workers.LevelKvalification" />
+    <PropertyColumn Property="workers => workers.PhoneNumber" />
+    <PropertyColumn Property="workers => workers.KvalificationID" />
+
+    <TemplateColumn Context="workers">
+        <a href="@($"workers/edit?id={workers.ID}")">Edit</a> |
+        <a href="@($"workers/details?id={workers.ID}")">Details</a> |
+        <a href="@($"workers/delete?id={workers.ID}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private ApplicationDbContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

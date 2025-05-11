@@ -1,0 +1,56 @@
+﻿@page "/articles"
+@using Diplom_Leontiev.Data.Models
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Articles</PageTitle>
+
+<h1>Articles List</h1>
+@if (Articles == null)
+{
+    <p>Loading articles...</p>
+}
+else if (Articles.Count == 0)
+{
+    <p>No articles found.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var article in Articles)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <a href="/articles/@article.Id">@article.Title</a>
+                <button class="btn btn-danger btn-sm" @onclick="@(() => DeleteArticle(article.Id))">
+                    Delete
+                </button>
+            </li>
+        }
+    </ul>
+}
+
+<a href="/articles/create" class="btn btn-primary mt-3">Create New Article</a>
+
+@code {
+    private List<Article> Articles { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Articles = await context.Articles.ToListAsync();
+    }
+
+    private async Task DeleteArticle(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        var articleToDelete = await context.Articles.FirstOrDefaultAsync(a => a.Id == id);
+        if (articleToDelete != null)
+        {
+            context.Articles.Remove(articleToDelete);
+            await context.SaveChangesAsync();
+            Articles.Remove(articleToDelete);
+            NavigationManager.NavigateTo("/articles");
+        }
+    }
+}

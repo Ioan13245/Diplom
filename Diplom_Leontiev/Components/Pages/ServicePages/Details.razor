@@ -1,0 +1,54 @@
+﻿@page "/services/details"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>Service</h2>
+    <hr />
+    @if (service is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">ServiceType</dt>
+            <dd class="col-sm-10">@service.ServiceType</dd>
+            <dt class="col-sm-2">DateService</dt>
+            <dd class="col-sm-10">@service.DateService</dd>
+            <dt class="col-sm-2">FinalCost</dt>
+            <dd class="col-sm-10">@service.FinalCost</dd>
+            <dt class="col-sm-2">ClientID</dt>
+            <dd class="col-sm-10">@service.ClientID</dd>
+            <dt class="col-sm-2">MasterID</dt>
+            <dd class="col-sm-10">@service.MasterID</dd>
+        </dl>
+        <div>
+            <a href="@($"/services/edit?id={service.ID}")">Edit</a> |
+            <a href="@($"/services")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private Service? service;
+
+    [SupplyParameterFromQuery]
+    private int ID { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        service = await context.Services.FirstOrDefaultAsync(m => m.ID == ID);
+
+        if (service is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+}

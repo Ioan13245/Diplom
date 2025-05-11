@@ -1,0 +1,75 @@
+﻿@page "/storages/delete"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Delete</PageTitle>
+
+<h1>Delete</h1>
+
+<p>Are you sure you want to delete this?</p>
+<div>
+    <h2>Storage</h2>
+    <hr />
+    @if (storage is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">NameMaterials</dt>
+            <dd class="col-sm-10">@storage.NameMaterials</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">TimeOfReceipt</dt>
+            <dd class="col-sm-10">@storage.TimeOfReceipt</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">Cost</dt>
+            <dd class="col-sm-10">@storage.Cost</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">StateOfWear</dt>
+            <dd class="col-sm-10">@storage.StateOfWear</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">StateOfSale</dt>
+            <dd class="col-sm-10">@storage.StateOfSale</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">ProviderID</dt>
+            <dd class="col-sm-10">@storage.ProviderID</dd>
+        </dl>
+        <EditForm method="post" Model="storage" OnValidSubmit="DeleteStorage" FormName="delete" Enhance>
+            <button type="submit" class="btn btn-danger" disabled="@(storage is null)">Delete</button> |
+            <a href="/storages">Back to List</a>
+        </EditForm>
+    }
+</div>
+
+@code {
+    private Storage? storage;
+
+    [SupplyParameterFromQuery]
+    private int ID { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        storage = await context.Storages.FirstOrDefaultAsync(m => m.ID == ID);
+
+        if (storage is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+
+    private async Task DeleteStorage()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Storages.Remove(storage!);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/storages");
+    }
+}

@@ -1,0 +1,64 @@
+﻿@page "/services/create"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Service</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Service" OnValidSubmit="AddService" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="servicetype" class="form-label">ServiceType:</label> 
+                <InputText id="servicetype" @bind-Value="Service.ServiceType" class="form-control" /> 
+                <ValidationMessage For="() => Service.ServiceType" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="dateservice" class="form-label">DateService:</label> 
+                <InputDate id="dateservice" @bind-Value="Service.DateService" class="form-control" /> 
+                <ValidationMessage For="() => Service.DateService" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="finalcost" class="form-label">FinalCost:</label> 
+                <InputNumber id="finalcost" @bind-Value="Service.FinalCost" class="form-control" /> 
+                <ValidationMessage For="() => Service.FinalCost" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="clientid" class="form-label">ClientID:</label> 
+                <InputNumber id="clientid" @bind-Value="Service.ClientID" class="form-control" /> 
+                <ValidationMessage For="() => Service.ClientID" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="masterid" class="form-label">MasterID:</label> 
+                <InputNumber id="masterid" @bind-Value="Service.MasterID" class="form-control" /> 
+                <ValidationMessage For="() => Service.MasterID" class="text-danger" /> 
+            </div>        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/services">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Service Service { get; set; } = new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddService()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Services.Add(Service);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/services");
+    }
+}

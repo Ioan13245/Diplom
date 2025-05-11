@@ -1,0 +1,47 @@
+﻿@page "/articles/create"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create Article</PageTitle>
+
+<h1>Create Article</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <EditForm Model="Article" OnValidSubmit="AddArticle" FormName="createArticle" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+            <div class="mb-3">
+                <label for="title" class="form-label">Title:</label>
+                <InputText id="title" @bind-Value="Article.Title" class="form-control" required />
+                <ValidationMessage For="() => Article.Title" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="content" class="form-label">Content:</label>
+                <InputTextArea id="content" @bind-Value="Article.Content" class="form-control" required />
+                <ValidationMessage For="() => Article.Content" class="text-danger" />
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/articles">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Article Article { get; set; } = new();
+
+    private async Task AddArticle()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Articles.Add(Article);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/articles");
+    }
+}

@@ -1,0 +1,41 @@
+﻿@page "/tires"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Diplom_Leontiev.Data.Models
+@using Diplom_Leontiev.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="tires/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Tires">
+    <PropertyColumn Property="tires => tires.NameModel" />
+    <PropertyColumn Property="tires => tires.ProfileWidth" />
+    <PropertyColumn Property="tires => tires.ProfileHeight" />
+    <PropertyColumn Property="tires => tires.LoadIndex" />
+    <PropertyColumn Property="tires => tires.SpeedIndex" />
+    <PropertyColumn Property="tires => tires.Seasonality" />
+
+    <TemplateColumn Context="tires">
+        <a href="@($"tires/edit?id={tires.Id}")">Edit</a> |
+        <a href="@($"tires/details?id={tires.Id}")">Details</a> |
+        <a href="@($"tires/delete?id={tires.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private ApplicationDbContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

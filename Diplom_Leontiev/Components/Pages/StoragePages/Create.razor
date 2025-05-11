@@ -1,0 +1,69 @@
+﻿@page "/storages/create"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Storage</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Storage" OnValidSubmit="AddStorage" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="namematerials" class="form-label">NameMaterials:</label> 
+                <InputText id="namematerials" @bind-Value="Storage.NameMaterials" class="form-control" /> 
+                <ValidationMessage For="() => Storage.NameMaterials" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="timeofreceipt" class="form-label">TimeOfReceipt:</label> 
+                <InputDate id="timeofreceipt" @bind-Value="Storage.TimeOfReceipt" class="form-control" /> 
+                <ValidationMessage For="() => Storage.TimeOfReceipt" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="cost" class="form-label">Cost:</label> 
+                <InputNumber id="cost" @bind-Value="Storage.Cost" class="form-control" /> 
+                <ValidationMessage For="() => Storage.Cost" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="stateofwear" class="form-label">StateOfWear:</label> 
+                <InputCheckbox id="stateofwear" @bind-Value="Storage.StateOfWear" class="form-check-input" /> 
+                <ValidationMessage For="() => Storage.StateOfWear" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="stateofsale" class="form-label">StateOfSale:</label> 
+                <InputCheckbox id="stateofsale" @bind-Value="Storage.StateOfSale" class="form-check-input" /> 
+                <ValidationMessage For="() => Storage.StateOfSale" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="providerid" class="form-label">ProviderID:</label> 
+                <InputNumber id="providerid" @bind-Value="Storage.ProviderID" class="form-control" /> 
+                <ValidationMessage For="() => Storage.ProviderID" class="text-danger" /> 
+            </div>        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/storages">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Storage Storage { get; set; } = new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddStorage()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Storages.Add(Storage);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/storages");
+    }
+}

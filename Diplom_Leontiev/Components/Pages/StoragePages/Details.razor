@@ -1,0 +1,56 @@
+﻿@page "/storages/details"
+@using Microsoft.EntityFrameworkCore
+@using Diplom_Leontiev.Data.Models
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>Storage</h2>
+    <hr />
+    @if (storage is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">NameMaterials</dt>
+            <dd class="col-sm-10">@storage.NameMaterials</dd>
+            <dt class="col-sm-2">TimeOfReceipt</dt>
+            <dd class="col-sm-10">@storage.TimeOfReceipt</dd>
+            <dt class="col-sm-2">Cost</dt>
+            <dd class="col-sm-10">@storage.Cost</dd>
+            <dt class="col-sm-2">StateOfWear</dt>
+            <dd class="col-sm-10">@storage.StateOfWear</dd>
+            <dt class="col-sm-2">StateOfSale</dt>
+            <dd class="col-sm-10">@storage.StateOfSale</dd>
+            <dt class="col-sm-2">ProviderID</dt>
+            <dd class="col-sm-10">@storage.ProviderID</dd>
+        </dl>
+        <div>
+            <a href="@($"/storages/edit?id={storage.ID}")">Edit</a> |
+            <a href="@($"/storages")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private Storage? storage;
+
+    [SupplyParameterFromQuery]
+    private int ID { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        storage = await context.Storages.FirstOrDefaultAsync(m => m.ID == ID);
+
+        if (storage is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+}
