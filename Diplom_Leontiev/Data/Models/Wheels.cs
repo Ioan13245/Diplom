@@ -1,8 +1,6 @@
-﻿using System.Numerics;
+﻿namespace Diplom_Leontiev.Data.Models;
 
-namespace Diplom_Leontiev.Data.Models;
-
-public class Wheels
+public class Wheels // Диски
 {
     public int ID { get; set; }
     public string Name { get; set; }

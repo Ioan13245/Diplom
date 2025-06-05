@@ -4,9 +4,9 @@
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Create Article</PageTitle>
+<PageTitle>Создать статью</PageTitle>
 
-<h1>Create Article</h1>
+<h1>Создать статью</h1>
 <hr />
 <div class="row">
     <div class="col-md-6">
@@ -14,23 +14,23 @@
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert" />
             <div class="mb-3">
-                <label for="title" class="form-label">Title:</label>
+                <label for="title" class="form-label">Заголовок:</label>
                 <InputText id="title" @bind-Value="Article.Title" class="form-control" required />
                 <ValidationMessage For="() => Article.Title" class="text-danger" />
             </div>
             <div class="mb-3">
-                <label for="content" class="form-label">Content:</label>
+                <label for="content" class="form-label">Содержимое:</label>
                 <InputTextArea id="content" @bind-Value="Article.Content" class="form-control" required />
                 <ValidationMessage For="() => Article.Content" class="text-danger" />
             </div>
-            
-            <button type="submit" class="btn btn-primary">Create</button>
+
+            <button type="submit" class="btn btn-primary">Создать</button>
         </EditForm>
     </div>
 </div>
 
 <div>
-    <a href="/articles">Back to List</a>
+    <a href="/articles">Назад к списку</a>
 </div>
 
 @code {

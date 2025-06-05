@@ -26,14 +26,14 @@
                 <ValidationMessage For="() => Storage.TimeOfReceipt" class="text-danger" /> 
             </div>        
             <div class="mb-3">
+                <label for="typematerial" class="form-label">TypeMaterial:</label> 
+                <InputText id="typematerial" @bind-Value="Storage.TypeMaterial" class="form-control" /> 
+                <ValidationMessage For="() => Storage.TypeMaterial" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
                 <label for="cost" class="form-label">Cost:</label> 
                 <InputNumber id="cost" @bind-Value="Storage.Cost" class="form-control" /> 
                 <ValidationMessage For="() => Storage.Cost" class="text-danger" /> 
-            </div>        
-            <div class="mb-3">
-                <label for="stateofwear" class="form-label">StateOfWear:</label> 
-                <InputCheckbox id="stateofwear" @bind-Value="Storage.StateOfWear" class="form-check-input" /> 
-                <ValidationMessage For="() => Storage.StateOfWear" class="text-danger" /> 
             </div>        
             <div class="mb-3">
                 <label for="stateofsale" class="form-label">StateOfSale:</label> 

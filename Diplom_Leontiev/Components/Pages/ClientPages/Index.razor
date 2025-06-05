@@ -6,25 +6,24 @@
 @implements IAsyncDisposable
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Клиенты</PageTitle>
 
-<h1>Index</h1>
+<h1>Клиенты</h1>
 
 <p>
-    <a href="clients/create">Create New</a>
+    <a href="clients/create">Создать нового</a>
 </p>
 
 <QuickGrid Class="table" Items="context.Clients">
-    <PropertyColumn Property="client => client.Name" />
-    <PropertyColumn Property="client => client.Age" />
-    <PropertyColumn Property="client => client.Gender" />
-    <PropertyColumn Property="client => client.PhoneNumber" />
-    <PropertyColumn Property="client => client.DateOfBirth" />
+    <PropertyColumn Property="client => client.Name" Title="Имя" />
+    <PropertyColumn Property="client => client.Gender" Title="Пол" />
+    <PropertyColumn Property="client => client.PhoneNumber" Title="Номер телефона" />
+    <PropertyColumn Property="client => client.DateOfBirth" Title="Дата рождения" />
 
     <TemplateColumn Context="client">
-        <a href="@($"clients/edit?id={client.ID}")">Edit</a> |
-        <a href="@($"clients/details?id={client.ID}")">Details</a> |
-        <a href="@($"clients/delete?id={client.ID}")">Delete</a>
+        <a href="@($"clients/edit?id={client.ID}")">Редактировать</a> |
+        <a href="@($"clients/details?id={client.ID}")">Детали</a> |
+        <a href="@($"clients/delete?id={client.ID}")">Удалить</a>
     </TemplateColumn>
 </QuickGrid>
 

@@ -6,26 +6,26 @@
 @implements IAsyncDisposable
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Шины</PageTitle>
 
-<h1>Index</h1>
+<h1>Шины</h1>
 
 <p>
-    <a href="tires/create">Create New</a>
+    <a href="tires/create">Создать новую</a>
 </p>
 
 <QuickGrid Class="table" Items="context.Tires">
-    <PropertyColumn Property="tires => tires.NameModel" />
-    <PropertyColumn Property="tires => tires.ProfileWidth" />
-    <PropertyColumn Property="tires => tires.ProfileHeight" />
-    <PropertyColumn Property="tires => tires.LoadIndex" />
-    <PropertyColumn Property="tires => tires.SpeedIndex" />
-    <PropertyColumn Property="tires => tires.Seasonality" />
+    <PropertyColumn Property="tires => tires.NameModel" Title="Модель" />
+    <PropertyColumn Property="tires => tires.ProfileWidth" Title="Ширина профиля" />
+    <PropertyColumn Property="tires => tires.ProfileHeight" Title="Высота профиля" />
+    <PropertyColumn Property="tires => tires.LoadIndex" Title="Индекс нагрузки" />
+    <PropertyColumn Property="tires => tires.SpeedIndex" Title="Индекс скорости" />
+    <PropertyColumn Property="tires => tires.Seasonality" Title="Сезонность" />
 
     <TemplateColumn Context="tires">
-        <a href="@($"tires/edit?id={tires.Id}")">Edit</a> |
-        <a href="@($"tires/details?id={tires.Id}")">Details</a> |
-        <a href="@($"tires/delete?id={tires.Id}")">Delete</a>
+        <a href="@($"tires/edit?id={tires.Id}")">Редактировать</a> |
+        <a href="@($"tires/details?id={tires.Id}")">Детали</a> |
+        <a href="@($"tires/delete?id={tires.Id}")">Удалить</a>
     </TemplateColumn>
 </QuickGrid>
 

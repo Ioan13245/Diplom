@@ -6,23 +6,22 @@
 @implements IAsyncDisposable
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Поставщики</PageTitle>
 
-<h1>Index</h1>
+<h1>Поставщик</h1>
 
 <p>
-    <a href="providers/create">Create New</a>
+    <a href="providers/create">Создать нового</a>
 </p>
 
 <QuickGrid Class="table" Items="context.Providers">
-    <PropertyColumn Property="provider => provider.Name" />
-    <PropertyColumn Property="provider => provider.Rating" />
-    <PropertyColumn Property="provider => provider.PhoneNumber" />
+    <PropertyColumn Property="provider => provider.Name" Title="Имя" />
+    <PropertyColumn Property="provider => provider.PhoneNumber" Title="Номер телефона" />
 
     <TemplateColumn Context="provider">
-        <a href="@($"providers/edit?id={provider.ID}")">Edit</a> |
-        <a href="@($"providers/details?id={provider.ID}")">Details</a> |
-        <a href="@($"providers/delete?id={provider.ID}")">Delete</a>
+        <a href="@($"providers/edit?id={provider.ID}")">Редактировать</a> |
+        <a href="@($"providers/details?id={provider.ID}")">Детали</a> |
+        <a href="@($"providers/delete?id={provider.ID}")">Удалить</a>
     </TemplateColumn>
 </QuickGrid>
 

@@ -28,11 +28,6 @@ else
                     <ValidationMessage For="() => Provider.Name" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="rating" class="form-label">Rating:</label>
-                    <InputNumber id="rating" @bind-Value="Provider.Rating" class="form-control" />
-                    <ValidationMessage For="() => Provider.Rating" class="text-danger" />
-                </div>
-                <div class="mb-3">
                     <label for="phonenumber" class="form-label">PhoneNumber:</label>
                     <InputText id="phonenumber" @bind-Value="Provider.PhoneNumber" class="form-control" />
                     <ValidationMessage For="() => Provider.PhoneNumber" class="text-danger" />

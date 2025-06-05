@@ -1,6 +1,6 @@
 ﻿namespace Diplom_Leontiev.Data.Models;
 
-public class Tires
+public class Tires // Шины
 {
     public int Id { get; set; }
     public string NameModel { get; set; }

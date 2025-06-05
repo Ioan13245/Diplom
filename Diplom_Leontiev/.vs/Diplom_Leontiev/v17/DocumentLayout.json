@@ -1,54 +1,62 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\",
+  "WorkspaceRootPath": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\data\\models\\storage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\models\\storage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\components\\pages\\articlepages\\articleindex.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\pages\\articlepages\\articleindex.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\components\\pages\\articlepages\\fullartiles.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\pages\\articlepages\\fullartiles.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\data\\models\\article.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\models\\article.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\data\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\data\\models\\worker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\models\\worker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\data\\models\\kvalification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\models\\kvalification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\components\\account\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\account\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\data\\models\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\data\\models\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\models\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\components\\account\\pages\\manage\\changepassword.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\account\\pages\\manage\\changepassword.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\components\\pages\\servicepages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\pages\\servicepages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\diplom_leontiev\\components\\pages\\workerspages\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\pages\\workerspages\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\components\\pages\\servicepages\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\pages\\servicepages\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\data\\models\\wheels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\models\\wheels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\data\\models\\tires.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\models\\tires.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\data\\models\\provider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:data\\models\\provider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\components\\pages\\storagepages\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\pages\\storagepages\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\migrations\\20250603054715_rt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:migrations\\20250603054715_rt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\components\\pages\\storagepages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\pages\\storagepages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|c:\\users\\pc\\desktop\\diplom\\gitdiplom\\diplom_leontiev\\components\\pages\\clientpages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{96442F11-B0BD-4ED8-AF95-1F2514B41AAA}|Diplom_Leontiev.csproj|solutionrelative:components\\pages\\clientpages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,153 +66,177 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "NavMenu.razor",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Layout\\NavMenu.razor",
-              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Layout\\NavMenu.razor",
-              "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-11T07:52:51.799Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Article.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\Models\\Article.cs",
-              "RelativeDocumentMoniker": "Data\\Models\\Article.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\Models\\Article.cs",
-              "RelativeToolTip": "Data\\Models\\Article.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-10T21:17:23.215Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ArticleIndex.razor",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Pages\\ArticlePages\\ArticleIndex.razor",
-              "RelativeDocumentMoniker": "Components\\Pages\\ArticlePages\\ArticleIndex.razor",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Pages\\ArticlePages\\ArticleIndex.razor",
-              "RelativeToolTip": "Components\\Pages\\ArticlePages\\ArticleIndex.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAbAAAAAAAAAA==",
+              "Title": "Create.razor",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\ServicePages\\Create.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\ServicePages\\Create.razor",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\ServicePages\\Create.razor",
+              "RelativeToolTip": "Components\\Pages\\ServicePages\\Create.razor",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAQwLMAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-10T21:15:47.166Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "FullArtiles.razor",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Pages\\ArticlePages\\FullArtiles.razor",
-              "RelativeDocumentMoniker": "Components\\Pages\\ArticlePages\\FullArtiles.razor",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Pages\\ArticlePages\\FullArtiles.razor",
-              "RelativeToolTip": "Components\\Pages\\ArticlePages\\FullArtiles.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-10T10:34:32.963Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "appsettings.Development.json",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\appsettings.Development.json",
-              "RelativeDocumentMoniker": "appsettings.Development.json",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\appsettings.Development.json",
-              "RelativeToolTip": "appsettings.Development.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-05-06T12:10:08.974Z"
+              "WhenOpened": "2025-06-03T07:46:12.912Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "ApplicationUser.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\ApplicationUser.cs",
-              "RelativeDocumentMoniker": "Data\\ApplicationUser.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\ApplicationUser.cs",
-              "RelativeToolTip": "Data\\ApplicationUser.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-04T15:04:42.218Z"
+              "WhenOpened": "2025-06-03T07:17:49.765Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
-              "Title": "Register.razor",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Account\\Pages\\Register.razor",
-              "RelativeDocumentMoniker": "Components\\Account\\Pages\\Register.razor",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Account\\Pages\\Register.razor",
-              "RelativeToolTip": "Components\\Account\\Pages\\Register.razor",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAALMAAAABAAAAAAAAAA==",
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-03T05:54:29.356Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\ServicePages\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\ServicePages\\Index.razor",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\ServicePages\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\ServicePages\\Index.razor",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAqwDwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-06T06:36:11.464Z"
+              "WhenOpened": "2025-06-03T04:59:04.196Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Service.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Service.cs",
+              "RelativeDocumentMoniker": "Data\\Models\\Service.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Service.cs",
+              "RelativeToolTip": "Data\\Models\\Service.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-03T05:49:58.127Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Tires.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Tires.cs",
+              "RelativeDocumentMoniker": "Data\\Models\\Tires.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Tires.cs",
+              "RelativeToolTip": "Data\\Models\\Tires.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-03T06:40:45.935Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "Worker.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\Models\\Worker.cs",
-              "RelativeDocumentMoniker": "Data\\Models\\Worker.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\Models\\Worker.cs",
-              "RelativeToolTip": "Data\\Models\\Worker.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAvAAAAAAAAAA==",
+              "Title": "Wheels.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Wheels.cs",
+              "RelativeDocumentMoniker": "Data\\Models\\Wheels.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Wheels.cs",
+              "RelativeToolTip": "Data\\Models\\Wheels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-04T17:19:47.474Z"
+              "WhenOpened": "2025-06-03T06:41:34.357Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 9,
-              "Title": "Service.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\Models\\Service.cs",
-              "RelativeDocumentMoniker": "Data\\Models\\Service.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\Models\\Service.cs",
-              "RelativeToolTip": "Data\\Models\\Service.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "Provider.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Provider.cs",
+              "RelativeDocumentMoniker": "Data\\Models\\Provider.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Provider.cs",
+              "RelativeToolTip": "Data\\Models\\Provider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-06T06:34:47.831Z"
+              "WhenOpened": "2025-06-03T05:49:43.717Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "Kvalification.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\Models\\Kvalification.cs",
-              "RelativeDocumentMoniker": "Data\\Models\\Kvalification.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Data\\Models\\Kvalification.cs",
-              "RelativeToolTip": "Data\\Models\\Kvalification.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAaAAAAAAAAAA==",
+              "Title": "SeedData.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\SeedData.cs",
+              "RelativeDocumentMoniker": "Data\\SeedData.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\SeedData.cs",
+              "RelativeToolTip": "Data\\SeedData.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAlwHkAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-06T06:33:26.368Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "ChangePassword.razor",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Account\\Pages\\Manage\\ChangePassword.razor",
-              "RelativeDocumentMoniker": "Components\\Account\\Pages\\Manage\\ChangePassword.razor",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Account\\Pages\\Manage\\ChangePassword.razor",
-              "RelativeToolTip": "Components\\Account\\Pages\\Manage\\ChangePassword.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAABCAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-05T21:31:37.381Z"
+              "WhenOpened": "2025-06-03T05:48:13.139Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 11,
+              "Title": "20250603054715_rt.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Migrations\\20250603054715_rt.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250603054715_rt.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Migrations\\20250603054715_rt.cs",
+              "RelativeToolTip": "Migrations\\20250603054715_rt.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-03T05:47:16.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Storage.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Storage.cs",
+              "RelativeDocumentMoniker": "Data\\Models\\Storage.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Data\\Models\\Storage.cs",
+              "RelativeToolTip": "Data\\Models\\Storage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-03T05:41:33.353Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "Create.razor",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Pages\\WorkersPages\\Create.razor",
-              "RelativeDocumentMoniker": "Components\\Pages\\WorkersPages\\Create.razor",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\Components\\Pages\\WorkersPages\\Create.razor",
-              "RelativeToolTip": "Components\\Pages\\WorkersPages\\Create.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAaAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\StoragePages\\Create.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\StoragePages\\Create.razor",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\StoragePages\\Create.razor",
+              "RelativeToolTip": "Components\\Pages\\StoragePages\\Create.razor",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAwD4AAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-05T10:40:51.117Z"
+              "WhenOpened": "2025-06-03T05:41:20.865Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\ClientPages\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\ClientPages\\Index.razor",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\ClientPages\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\ClientPages\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-03T04:55:16.252Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\StoragePages\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\StoragePages\\Index.razor",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\Components\\Pages\\StoragePages\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\StoragePages\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-03T04:55:11.635Z"
             }
           ]
         }

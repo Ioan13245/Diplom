@@ -58,7 +58,7 @@
                 <label for="confirm-password">Подтверждение пароля</label>
                 <ValidationMessage For="() => Input.ConfirmPassword" class="text-danger" />
             </div>
-            <button type="submit" class="w-100 btn btn-lg btn-primary">Зарегистрироваться</button>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">Зарегистрировать</button>
         </EditForm>
     </div>
     <div class="col-md-6 col-md-offset-2">
@@ -92,7 +92,7 @@
         user.DateBirth = Input.DateBirth;
         user.Phone = Input.Phone;
         // Учтите, что назначение RoleId может зависеть от вашей логики приложения.
-        user.RoleId = 1; // Пример: установка значения по умолчанию
+        user.KvalificationId = 1; // Пример: установка значения по умолчанию
 
         var result = await UserManager.CreateAsync(user, Input.Password);
 
