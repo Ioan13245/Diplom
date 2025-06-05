@@ -1,4 +1,4 @@
-﻿@page "/Storages"
+﻿@page "/storages"
 @using Microsoft.EntityFrameworkCore
 @using Microsoft.AspNetCore.Components.QuickGrid
 @using Diplom_Leontiev.Data.Models
@@ -6,26 +6,26 @@
 @implements IAsyncDisposable
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Материалы</PageTitle>
 
-<h1>Index</h1>
+<h1>Материалы</h1>
 
 <p>
-    <a href="storages/create">Create New</a>
+    <a href="storages/create">Создать новый</a>
 </p>
 
 <QuickGrid Class="table" Items="context.Storages">
-    <PropertyColumn Property="storage => storage.NameMaterials" />
-    <PropertyColumn Property="storage => storage.TimeOfReceipt" />
-    <PropertyColumn Property="storage => storage.Cost" />
-    <PropertyColumn Property="storage => storage.StateOfWear" />
-    <PropertyColumn Property="storage => storage.StateOfSale" />
-    <PropertyColumn Property="storage => storage.ProviderID" />
+    <PropertyColumn Property="storage => storage.NameMaterials" Title="Название материалов" />
+    <PropertyColumn Property="storage => storage.TimeOfReceipt" Title="Дата получения" />
+    <PropertyColumn Property="storage => storage.TypeMaterial" Title="Тип материала" />
+    <PropertyColumn Property="storage => storage.Cost" Title="Стоимость" />
+    <PropertyColumn Property="storage => storage.StateOfSale" Title="Состояние продажи" />
+    <PropertyColumn Property="storage => storage.ProviderID" Title="Идентификатор поставщика" />
 
     <TemplateColumn Context="storage">
-        <a href="@($"storages/edit?id={storage.ID}")">Edit</a> |
-        <a href="@($"storages/details?id={storage.ID}")">Details</a> |
-        <a href="@($"storages/delete?id={storage.ID}")">Delete</a>
+        <a href="@($"storages/edit?id={storage.ID}")">Редактировать</a> |
+        <a href="@($"storages/details?id={storage.ID}")">Детали</a> |
+        <a href="@($"storages/delete?id={storage.ID}")">Удалить</a>
     </TemplateColumn>
 </QuickGrid>
 

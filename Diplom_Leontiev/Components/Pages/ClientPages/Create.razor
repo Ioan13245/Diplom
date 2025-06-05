@@ -21,13 +21,8 @@
                 <ValidationMessage For="() => Client.Name" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="age" class="form-label">Age:</label> 
-                <InputNumber id="age" @bind-Value="Client.Age" class="form-control" /> 
-                <ValidationMessage For="() => Client.Age" class="text-danger" /> 
-            </div>        
-            <div class="mb-3">
                 <label for="gender" class="form-label">Gender:</label> 
-                <InputCheckbox id="gender" @bind-Value="Client.Gender" class="form-check-input" /> 
+                <InputText id="gender" @bind-Value="Client.Gender" class="form-control" /> 
                 <ValidationMessage For="() => Client.Gender" class="text-danger" /> 
             </div>        
             <div class="mb-3">

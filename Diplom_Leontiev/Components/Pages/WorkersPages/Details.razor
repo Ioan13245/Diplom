@@ -4,39 +4,36 @@
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Details</PageTitle>
+<PageTitle>Детали</PageTitle>
 
-<h1>Details</h1>
+<h1>Детали</h1>
 
 <div>
-    <h2>Workers</h2>
+    <h2>Работники</h2>
     <hr />
     @if (workers is null)
     {
-        <p><em>Loading...</em></p>
+        <p><em>Загрузка...</em></p>
     }
-    else {
+    else
+    {
         <dl class="row">
-            <dt class="col-sm-2">Name</dt>
+            <dt class="col-sm-2">Имя</dt>
             <dd class="col-sm-10">@workers.Name</dd>
-            <dt class="col-sm-2">Gender</dt>
+            <dt class="col-sm-2">Пол</dt>
             <dd class="col-sm-10">@workers.Gender</dd>
-            <dt class="col-sm-2">Age</dt>
-            <dd class="col-sm-10">@workers.Age</dd>
-            <dt class="col-sm-2">DateOfBirth</dt>
+            <dt class="col-sm-2">Дата рождения</dt>
             <dd class="col-sm-10">@workers.DateOfBirth</dd>
-            <dt class="col-sm-2">PresenceOfChildren</dt>
+            <dt class="col-sm-2">Наличие детей</dt>
             <dd class="col-sm-10">@workers.PresenceOfChildren</dd>
-            <dt class="col-sm-2">LevelKvalification</dt>
-            <dd class="col-sm-10">@workers.LevelKvalification</dd>
-            <dt class="col-sm-2">PhoneNumber</dt>
+            <dt class="col-sm-2">Номер телефона</dt>
             <dd class="col-sm-10">@workers.PhoneNumber</dd>
-            <dt class="col-sm-2">RoleID</dt>
+            <dt class="col-sm-2">Идентификатор квалификации</dt>
             <dd class="col-sm-10">@workers.KvalificationID</dd>
         </dl>
         <div>
-            <a href="@($"/workers/edit?id={workers.ID}")">Edit</a> |
-            <a href="@($"/workers")">Back to List</a>
+            <a href="@($"/workers/edit?id={workers.ID}")">Редактировать</a> |
+            <a href="@($"/workers")">Назад к списку</a>
         </div>
     }
 </div>

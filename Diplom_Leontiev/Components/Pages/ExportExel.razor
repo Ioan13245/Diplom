@@ -1,0 +1,89 @@
+﻿@page "/export"
+
+
+@rendermode InteractiveServer
+@using ClosedXML.Excel
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
+@implements IAsyncDisposable
+
+@inject IJSRuntime js
+
+<button type="button" class="btn btn-success mb-2" @onclick="@ExportXLS">Отчет по оказанным услугам</button>
+
+@code {
+    Diplom_Leontiev.Data.ApplicationDbContext context = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async Task ExportXLS()
+    {
+        try
+        {
+            var XLSStream = ExportXLSData();
+            await js.InvokeVoidAsync("BlazorDownloadFile", "отчет.xlsx", XLSStream);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+        }
+    }
+
+    private byte[] ExportXLSData()
+    {
+        using var workbook = new XLWorkbook();
+
+        // Лист для таблицы Сотрудники
+        var worksheet1 = workbook.Worksheets.Add("Sotrudnik");
+        worksheet1.Cell(1, 1).Value = "Код услуги";
+        worksheet1.Cell(1, 2).Value = "ФИО клиента";
+        worksheet1.Cell(1, 3).Value = "ФИО мастера";
+        worksheet1.Cell(1, 4).Value = "Тип услуги";
+        worksheet1.Cell(1, 5).Value = "Дата оказания услуги";
+        worksheet1.Cell(1, 6).Value = "Финальная стоимость";
+        worksheet1.Cell(1, 7).Value = "Задействованные материалы";
+
+        worksheet1.Row(1).Style.Font.Bold = true;
+
+        int i = 2;
+
+        // Загрузите все сущности, чтобы получить данные по ID
+        var services = context.Services
+            .Include(s => s.Client)  // Загружаем клиента
+            .Include(s => s.Master)   // Загружаем мастера
+            .Include(s => s.Storage)  // Загружаем хранилище
+            .ToList(); // Загружаем данные в память
+
+        foreach (var service in services)
+        {
+            var clientName = context.Clients
+                .Where(c => c.ID == service.ClientID)
+                .Select(c => c.Name)
+                .FirstOrDefault() ?? "Нет клиента"; // Запрашиваем имя клиента по ID
+
+            var masterName = context.Workers
+                .Where(w => w.ID == service.MasterID)
+                .Select(w => w.Name)
+                .FirstOrDefault() ?? "Нет мастера"; // Запрашиваем имя мастера по ID
+
+            worksheet1.Cell(i, 1).Value = service.ID; // Пример добавления ID, если нужно
+            worksheet1.Cell(i, 2).Value = clientName; // Имя клиента
+            worksheet1.Cell(i, 3).Value = masterName; // Имя мастера
+            worksheet1.Cell(i, 4).Value = service.ServiceType ?? "Не указано";
+            worksheet1.Cell(i, 5).Value = service.DateService;
+            worksheet1.Cell(i, 6).Value = service.FinalCost;
+            worksheet1.Cell(i, 7).Value = service.MaterialNames;
+            i++;
+        }
+
+        using MemoryStream XLSStream = new();
+        workbook.SaveAs(XLSStream);
+
+        return XLSStream.ToArray();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

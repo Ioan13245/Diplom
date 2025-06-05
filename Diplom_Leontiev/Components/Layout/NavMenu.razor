@@ -19,33 +19,21 @@
         </div>
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="auth">
-                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Требуется авторизация
+                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Профиль авторизованного
             </NavLink>
         </div>
 
         <AuthorizeView>
             <Authorized>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="Account/Manage">
-                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> @context.User.Identity?.Name
-                    </NavLink>
-                </div>
-                <div class="nav-item px-3">
-                    <form action="Account/Logout" method="post">
-                        <AntiforgeryToken />
-                        <input type="hidden" name="ReturnUrl" value="@currentUrl" />
-                        <button type="submit" class="nav-link">
-                            <span class="bi bi-arrow-bar-left-nav-menu" aria-hidden="true"></span> Выйти
-                        </button>
-                    </form>
-                </div>
-            </Authorized>
-            <NotAuthorized>
+                
                 <div class="nav-item px-3">
                     <NavLink class="nav-link" href="Account/Register">
-                        <span class="bi bi-person-nav-menu" aria-hidden="true"></span> Зарегестрироваться
+                        <span class="bi bi-person-nav-menu" aria-hidden="true"></span> Регистрация
                     </NavLink>
                 </div>
+
+            </Authorized>
+            <NotAuthorized>
                 <div class="nav-item px-3">
                     <NavLink class="nav-link" href="Account/Login">
                         <span class="bi bi-person-badge-nav-menu" aria-hidden="true"></span> Войти
@@ -53,36 +41,75 @@
                 </div>
             </NotAuthorized>
         </AuthorizeView>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="Storages">
-                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Склад
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="services">
-                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Услуги
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="clients">
-                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Клиенты
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="workers">
-                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Мастера
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="providers">
-                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Поставщики 
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="articles">
-                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Статьи
-            </NavLink>
-        </div>
+        <AuthorizeView >
+                <Authorized>
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="Account/Manage">
+                            <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> @context.User.Identity?.Name
+                        </NavLink>
+                    </div>
+                    <div class="nav-item px-3">
+                        <form action="Account/Logout" method="post">
+                            <AntiforgeryToken />
+                            <input type="hidden" name="ReturnUrl" value="@currentUrl" />
+                            <button type="submit" class="nav-link">
+                                <span class="bi bi-arrow-bar-left-nav-menu" aria-hidden="true"></span> Выйти
+                            </button>
+                        </form>
+                    </div>
+                </Authorized>
+            <Authorized>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="Storages">
+                    <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Склад
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="services">
+                    <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Услуги
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="clients">
+                    <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Клиенты
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="workers">
+                    <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Мастера
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="providers">
+                    <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Поставщики 
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="tires">
+                    <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Инфо о шинах 
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="wheels">
+                    <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Инфо о дисках
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="articles">
+                    <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Статьи
+                </NavLink>
+            </div>
+            </Authorized>
+        </AuthorizeView>
+        <AuthorizeView >
+            <Authorized>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="export">
+                        <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Экспорт
+                    </NavLink>
+                </div>
+            </Authorized>
+        </AuthorizeView>
     </nav>
 </div>
 

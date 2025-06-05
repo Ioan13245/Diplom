@@ -4,16 +4,16 @@
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Articles</PageTitle>
+<PageTitle>Статьи</PageTitle>
 
-<h1>Articles List</h1>
+<h1>Список статей</h1>
 @if (Articles == null)
 {
-    <p>Loading articles...</p>
+    <p>Загрузка статей...</p>
 }
 else if (Articles.Count == 0)
 {
-    <p>No articles found.</p>
+    <p>Статьи не найдены.</p>
 }
 else
 {
@@ -23,14 +23,14 @@ else
             <li class="list-group-item d-flex justify-content-between align-items-center">
                 <a href="/articles/@article.Id">@article.Title</a>
                 <button class="btn btn-danger btn-sm" @onclick="@(() => DeleteArticle(article.Id))">
-                    Delete
+                    Удалить
                 </button>
             </li>
         }
     </ul>
 }
 
-<a href="/articles/create" class="btn btn-primary mt-3">Create New Article</a>
+<a href="/articles/create" class="btn btn-primary mt-3">Создать новую статью</a>
 
 @code {
     private List<Article> Articles { get; set; } = new();

@@ -6,28 +6,26 @@
 @implements IAsyncDisposable
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Работники</PageTitle>
 
-<h1>Index</h1>
+<h1>Работники</h1>
 
 <p>
-    <a href="workers/create">Create New</a>
+    <a href="workers/create">Добавить</a>
 </p>
 
 <QuickGrid Class="table" Items="context.Workers">
-    <PropertyColumn Property="workers => workers.Name" />
-    <PropertyColumn Property="workers => workers.Gender" />
-    <PropertyColumn Property="workers => workers.Age" />
-    <PropertyColumn Property="workers => workers.DateOfBirth" />
-    <PropertyColumn Property="workers => workers.PresenceOfChildren" />
-    <PropertyColumn Property="workers => workers.LevelKvalification" />
-    <PropertyColumn Property="workers => workers.PhoneNumber" />
-    <PropertyColumn Property="workers => workers.KvalificationID" />
+    <PropertyColumn Property="workers => workers.Name" Title="Имя" />
+    <PropertyColumn Property="workers => workers.Gender" Title="Пол" />
+    <PropertyColumn Property="workers => workers.DateOfBirth" Title="Дата рождения" />
+    <PropertyColumn Property="workers => workers.PresenceOfChildren" Title="Наличие детей" />
+    <PropertyColumn Property="workers => workers.PhoneNumber" Title="Номер телефона" />
+    <PropertyColumn Property="workers => workers.KvalificationID" Title="Идентификатор квалификации" />
 
     <TemplateColumn Context="workers">
-        <a href="@($"workers/edit?id={workers.ID}")">Edit</a> |
-        <a href="@($"workers/details?id={workers.ID}")">Details</a> |
-        <a href="@($"workers/delete?id={workers.ID}")">Delete</a>
+        <a href="@($"workers/edit?id={workers.ID}")">Редактировать</a> |
+        <a href="@($"workers/details?id={workers.ID}")">Детали</a> |
+        <a href="@($"workers/delete?id={workers.ID}")">Удалить</a>
     </TemplateColumn>
 </QuickGrid>
 

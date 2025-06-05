@@ -4,71 +4,61 @@
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Create</PageTitle>
+<PageTitle>Создание</PageTitle>
 
-<h1>Create</h1>
+<h1>Создание</h1>
 
-<h2>Workers</h2>
+<h2>Работники</h2>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <EditForm method="post" Model="Workers" OnValidSubmit="AddWorkers" FormName="create" Enhance>
             <DataAnnotationsValidator />
-            <ValidationSummary class="text-danger" role="alert"/>
+            <ValidationSummary class="text-danger" role="alert" />
             <div class="mb-3">
-                <label for="name" class="form-label">Name:</label> 
-                <InputText id="name" @bind-Value="Workers.Name" class="form-control" /> 
-                <ValidationMessage For="() => Workers.Name" class="text-danger" /> 
-            </div>        
+                <label for="name" class="form-label">Имя:</label>
+                <InputText id="name" @bind-Value="Workers.Name" class="form-control" />
+                <ValidationMessage For="() => Workers.Name" class="text-danger" />
+            </div>
             <div class="mb-3">
-                <label for="gender" class="form-label">Gender:</label> 
-                <InputCheckbox id="gender" @bind-Value="Workers.Gender" class="form-check-input" /> 
-                <ValidationMessage For="() => Workers.Gender" class="text-danger" /> 
-            </div>        
+                <label for="gender" class="form-label">Пол:</label>
+                <InputText id="gender" @bind-Value="Workers.Gender" class="form-control" />
+                <ValidationMessage For="() => Workers.Gender" class="text-danger" />
+            </div>
             <div class="mb-3">
-                <label for="age" class="form-label">Age:</label> 
-                <InputNumber id="age" @bind-Value="Workers.Age" class="form-control" /> 
-                <ValidationMessage For="() => Workers.Age" class="text-danger" /> 
-            </div>        
+                <label for="dateofbirth" class="form-label">Дата рождения:</label>
+                <InputDate id="dateofbirth" @bind-Value="Workers.DateOfBirth" class="form-control" />
+                <ValidationMessage For="() => Workers.DateOfBirth" class="text-danger" />
+            </div>
             <div class="mb-3">
-                <label for="dateofbirth" class="form-label">DateOfBirth:</label> 
-                <InputDate id="dateofbirth" @bind-Value="Workers.DateOfBirth" class="form-control" /> 
-                <ValidationMessage For="() => Workers.DateOfBirth" class="text-danger" /> 
-            </div>        
+                <label for="presenceofchildren" class="form-label">Наличие детей:</label>
+                <InputCheckbox id="presenceofchildren" @bind-Value="Workers.PresenceOfChildren" class="form-check-input" />
+                <ValidationMessage For="() => Workers.PresenceOfChildren" class="text-danger" />
+            </div>
             <div class="mb-3">
-                <label for="presenceofchildren" class="form-label">PresenceOfChildren:</label> 
-                <InputCheckbox id="presenceofchildren" @bind-Value="Workers.PresenceOfChildren" class="form-check-input" /> 
-                <ValidationMessage For="() => Workers.PresenceOfChildren" class="text-danger" /> 
-            </div>        
+                <label for="phonenumber" class="form-label">Номер телефона:</label>
+                <InputText id="phonenumber" @bind-Value="Workers.PhoneNumber" class="form-control" />
+                <ValidationMessage For="() => Workers.PhoneNumber" class="text-danger" />
+            </div>
             <div class="mb-3">
-                <label for="levelkvalification" class="form-label">LevelKvalification:</label> 
-                <InputNumber id="levelkvalification" @bind-Value="Workers.LevelKvalification" class="form-control" /> 
-                <ValidationMessage For="() => Workers.LevelKvalification" class="text-danger" /> 
-            </div>        
-            <div class="mb-3">
-                <label for="phonenumber" class="form-label">PhoneNumber:</label> 
-                <InputText id="phonenumber" @bind-Value="Workers.PhoneNumber" class="form-control" /> 
-                <ValidationMessage For="() => Workers.PhoneNumber" class="text-danger" /> 
-            </div>        
-            <div class="mb-3">
-                <label for="roleid" class="form-label">RoleID:</label> 
-                <InputNumber id="roleid" @bind-Value="Workers.KvalificationID" class="form-control" /> 
-                <ValidationMessage For="() => Workers.KvalificationID" class="text-danger" /> 
-            </div>        
-            <button type="submit" class="btn btn-primary">Create</button>
+                <label for="kvalificationid" class="form-label">Идентификатор квалификации:</label>
+                <InputNumber id="kvalificationid" @bind-Value="Workers.KvalificationID" class="form-control" />
+                <ValidationMessage For="() => Workers.KvalificationID" class="text-danger" />
+            </div>
+            <button type="submit" class="btn btn-primary">Создать</button>
         </EditForm>
     </div>
 </div>
 
 <div>
-    <a href="/workers">Back to List</a>
+    <a href="/workers">Назад к списку</a>
 </div>
 
 @code {
     [SupplyParameterFromForm]
     private Workers Workers { get; set; } = new();
 
-    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    // Чтобы защититься от атак переопределения, см. https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task AddWorkers()
     {
         using var context = DbFactory.CreateDbContext();

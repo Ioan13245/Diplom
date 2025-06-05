@@ -4,11 +4,10 @@ using Diplom_Leontiev.Data;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Добавление служб в контейнер.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
@@ -18,19 +17,21 @@ builder.Services.AddScoped<IdentityRedirectManager>();
 builder.Services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
 
 builder.Services.AddAuthentication(options =>
-    {
-        options.DefaultScheme = IdentityConstants.ApplicationScheme;
-        options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
-    })
+{
+    options.DefaultScheme = IdentityConstants.ApplicationScheme;
+    options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
+})
     .AddIdentityCookies();
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-builder.Services.AddDbContext<ApplicationDbContext>
-    (options => options.UseSqlite("Data Source=SQLLiteDatabase.db"));
+// Получение строки подключения
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' не найдена.");
 
+// Регистрируем контекст базы данных с использованием SQLite
+builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(connectionString));
 
 builder.Services.AddDbContextFactory<ApplicationDbContext>(
-    opt => opt.UseSqlite("Data Source=SQLLiteDatabase.db"), ServiceLifetime.Scoped);
+    opt => opt.UseSqlite(connectionString), ServiceLifetime.Scoped);
+
 builder.Services.AddQuickGridEntityFrameworkAdapter();
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddSingleton<ArticleService>();
@@ -42,11 +43,10 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
     options.Password.RequiredUniqueChars = 0;
     options.Password.RequireLowercase = false;
     options.Password.RequireNonAlphanumeric = false;
-}
-    )
-    .AddEntityFrameworkStores<ApplicationDbContext>()
-    .AddSignInManager()
-    .AddDefaultTokenProviders();
+})
+.AddEntityFrameworkStores<ApplicationDbContext>()
+.AddSignInManager()
+.AddDefaultTokenProviders();
 
 builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();
 
@@ -56,7 +56,7 @@ await using var scope = app.Services.GetRequiredService<IServiceScopeFactory>().
 var options = scope.ServiceProvider.GetRequiredService<DbContextOptions<ApplicationDbContext>>();
 await DatabaseUtility.EnsureDbCreatedAndSeedAsync(options);
 
-// Configure the HTTP request pipeline.
+// Настройка HTTP-канала
 if (app.Environment.IsDevelopment())
 {
     app.UseMigrationsEndPoint();
@@ -64,20 +64,19 @@ if (app.Environment.IsDevelopment())
 else
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    // Значение HSTS по умолчанию составляет 30 дней. Вы можете изменить это для производственных сценариев.
     app.UseHsts();
     app.UseMigrationsEndPoint();
 }
 
 app.UseHttpsRedirection();
-
 app.UseStaticFiles();
 app.UseAntiforgery();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-// Add additional endpoints required by the Identity /Account Razor components.
+// Добавление дополнительных конечных точек, необходимых для компонентов Razor Identity /Account.
 app.MapAdditionalIdentityEndpoints();
 
 app.Run();

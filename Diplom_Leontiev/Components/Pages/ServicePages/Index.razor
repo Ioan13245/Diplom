@@ -6,35 +6,56 @@
 @implements IAsyncDisposable
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Список Услуг</PageTitle>
 
-<h1>Index</h1>
+<h1>Список Услуг</h1>
 
 <p>
-    <a href="services/create">Добавить услугу</a>
+    <a href="services/create">Создать новую</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Services">
-    <PropertyColumn Property="service => service.ServiceType" />
-    <PropertyColumn Property="service => service.DateService" />
-    <PropertyColumn Property="service => service.FinalCost" />
-    <PropertyColumn Property="service => service.ClientID" />
-    <PropertyColumn Property="service => service.MasterID" />
+<QuickGrid TGridItem="Service" Class="table" Items="@serviceQueryable">
+    <PropertyColumn Property="service => service.ServiceType" Title="Тип услуги" />
+    <PropertyColumn Property="service => service.DateService" Title="Дата услуги" />
+    <PropertyColumn Property="service => service.FinalCost" Title="Итоговая стоимость" />
+    <PropertyColumn Property="service => service.Client.Name" Title="Клиент" />
+    <PropertyColumn Property="service => service.Master.Name" Title="Мастер" />
+    <PropertyColumn Property="service => service.MaterialNames" Title="Материалы" /> <!-- Используем новое свойство для отображения материалов -->
 
     <TemplateColumn Context="service">
-        <a href="@($"services/edit?id={service.ID}")">Edit</a> |
-        <a href="@($"services/details?id={service.ID}")">Details</a> |
-        <a href="@($"services/delete?id={service.ID}")">Delete</a>
+        <a href="@($"services/edit?id={service.ID}")">Редактировать</a> |
+        <a href="@($"services/details?id={service.ID}")">Подробности</a> |
+        <a href="@($"services/delete?id={service.ID}")">Удалить</a>
     </TemplateColumn>
 </QuickGrid>
 
 @code {
     private ApplicationDbContext context = default!;
+    private IQueryable<Service> serviceQueryable = default!;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
         context = DbFactory.CreateDbContext();
+        // Загружаем услуги вместе с клиентами и мастерами
+        serviceQueryable = context.Services
+            .Include(s => s.Client)
+            .Include(s => s.Master)
+            .ToList()
+            .AsQueryable();
     }
 
-    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+    private string GetMaterialNames(List<string>? materials)
+    {
+        if (materials == null || materials.Count == 0)
+        {
+            return "Нет материалов"; // Возвращаем сообщение, если список пустой
+        }
+
+        return string.Join(", ", materials); // Объединяем названия материалов в строку
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await context.DisposeAsync();
+    }
 }

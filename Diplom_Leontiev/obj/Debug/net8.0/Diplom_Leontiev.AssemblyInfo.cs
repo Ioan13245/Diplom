@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Diplom_Leontiev")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a20eb4428041ff6fdddd49caea88b0fc28ddffa6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32c3ee5d3c24669fcbf3a5763eff6e1013dc5628")]
 [assembly: System.Reflection.AssemblyProductAttribute("Diplom_Leontiev")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Diplom_Leontiev")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

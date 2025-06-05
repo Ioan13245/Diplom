@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "H8+P8pa25qyusFOCAnWycXJONJD3Hb88JjW78jgHV2I=",
+  "Hash": "TS8jwvO9SrYs7INzFTBtzExrvh/+GRtLeByOhqb8BOc=",
   "Source": "Diplom_Leontiev",
   "BasePath": "_content/Diplom_Leontiev",
   "Mode": "Default",
@@ -10,7 +10,7 @@
     {
       "Name": "Diplom_Leontiev\\wwwroot",
       "Source": "Diplom_Leontiev",
-      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\",
       "BasePath": "_content/Diplom_Leontiev",
       "Pattern": "**"
     }
@@ -55,10 +55,10 @@
       "OriginalItemSpec": "C:\\Users\\PC\\.nuget\\packages\\microsoft.aspnetcore.components.quickgrid\\8.0.11\\staticwebassets\\QuickGrid.razor.js"
     },
     {
-      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\bundle\\Diplom_Leontiev.styles.css",
+      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\bundle\\Diplom_Leontiev.styles.css",
       "SourceId": "Diplom_Leontiev",
       "SourceType": "Computed",
-      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\bundle\\",
+      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\bundle\\",
       "BasePath": "_content/Diplom_Leontiev",
       "RelativePath": "Diplom_Leontiev.styles.css",
       "AssetKind": "All",
@@ -71,13 +71,13 @@
       "AssetTraitValue": "ApplicationBundle",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\bundle\\Diplom_Leontiev.styles.css"
+      "OriginalItemSpec": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\bundle\\Diplom_Leontiev.styles.css"
     },
     {
-      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Diplom_Leontiev.bundle.scp.css",
+      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Diplom_Leontiev.bundle.scp.css",
       "SourceId": "Diplom_Leontiev",
       "SourceType": "Computed",
-      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\",
+      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\",
       "BasePath": "_content/Diplom_Leontiev",
       "RelativePath": "Diplom_Leontiev.bundle.scp.css",
       "AssetKind": "All",
@@ -90,13 +90,13 @@
       "AssetTraitValue": "ProjectBundle",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Diplom_Leontiev.bundle.scp.css"
+      "OriginalItemSpec": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Diplom_Leontiev.bundle.scp.css"
     },
     {
-      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\wwwroot\\app.css",
+      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\app.css",
       "SourceId": "Diplom_Leontiev",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\",
       "BasePath": "_content/Diplom_Leontiev",
       "RelativePath": "app.css",
       "AssetKind": "All",
@@ -112,10 +112,10 @@
       "OriginalItemSpec": "wwwroot\\app.css"
     },
     {
-      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\wwwroot\\bootstrap\\bootstrap.min.css",
+      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\bootstrap\\bootstrap.min.css",
       "SourceId": "Diplom_Leontiev",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\",
       "BasePath": "_content/Diplom_Leontiev",
       "RelativePath": "bootstrap/bootstrap.min.css",
       "AssetKind": "All",
@@ -131,10 +131,10 @@
       "OriginalItemSpec": "wwwroot\\bootstrap\\bootstrap.min.css"
     },
     {
-      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\wwwroot\\bootstrap\\bootstrap.min.css.map",
+      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\bootstrap\\bootstrap.min.css.map",
       "SourceId": "Diplom_Leontiev",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\",
       "BasePath": "_content/Diplom_Leontiev",
       "RelativePath": "bootstrap/bootstrap.min.css.map",
       "AssetKind": "All",
@@ -150,10 +150,10 @@
       "OriginalItemSpec": "wwwroot\\bootstrap\\bootstrap.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\wwwroot\\favicon.png",
+      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\favicon.png",
       "SourceId": "Diplom_Leontiev",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\Diplom_Leontiev\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\",
       "BasePath": "_content/Diplom_Leontiev",
       "RelativePath": "favicon.png",
       "AssetKind": "All",
@@ -167,6 +167,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\favicon.png"
+    },
+    {
+      "Identity": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\js\\openfile.js",
+      "SourceId": "Diplom_Leontiev",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\PC\\Desktop\\Diplom\\GitDiplom\\Diplom_Leontiev\\wwwroot\\",
+      "BasePath": "_content/Diplom_Leontiev",
+      "RelativePath": "js/openfile.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\openfile.js"
     }
   ]
 }

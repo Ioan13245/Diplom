@@ -6,26 +6,26 @@
 @implements IAsyncDisposable
 @inject IDbContextFactory<Diplom_Leontiev.Data.ApplicationDbContext> DbFactory
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Диски</PageTitle>
 
-<h1>Index</h1>
+<h1>Диски</h1>
 
 <p>
-    <a href="wheels/create">Create New</a>
+    <a href="wheels/create">Добавить</a>
 </p>
 
 <QuickGrid Class="table" Items="context.Wheels">
-    <PropertyColumn Property="wheels => wheels.Name" />
-    <PropertyColumn Property="wheels => wheels.RimWidth" />
-    <PropertyColumn Property="wheels => wheels.RimDiameter" />
-    <PropertyColumn Property="wheels => wheels.DiameterCH" />
-    <PropertyColumn Property="wheels => wheels.MaximumLoad" />
-    <PropertyColumn Property="wheels => wheels.XFactorParameter" />
+    <PropertyColumn Property="wheels => wheels.Name" Title="Название" />
+    <PropertyColumn Property="wheels => wheels.RimWidth" Title="Ширина обода" />
+    <PropertyColumn Property="wheels => wheels.RimDiameter" Title="Диаметр обода" />
+    <PropertyColumn Property="wheels => wheels.DiameterCH" Title="Диаметр центрального отверстия" />
+    <PropertyColumn Property="wheels => wheels.MaximumLoad" Title="Максимальная нагрузка" />
+    <PropertyColumn Property="wheels => wheels.XFactorParameter" Title="Параметр X-фактора" />
 
     <TemplateColumn Context="wheels">
-        <a href="@($"wheels/edit?id={wheels.ID}")">Edit</a> |
-        <a href="@($"wheels/details?id={wheels.ID}")">Details</a> |
-        <a href="@($"wheels/delete?id={wheels.ID}")">Delete</a>
+        <a href="@($"wheels/edit?id={wheels.ID}")">Редактировать</a> |
+        <a href="@($"wheels/details?id={wheels.ID}")">Детали</a> |
+        <a href="@($"wheels/delete?id={wheels.ID}")">Удалить</a>
     </TemplateColumn>
 </QuickGrid>
 
